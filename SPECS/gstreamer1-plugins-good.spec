@@ -8,15 +8,15 @@
 %endif
 
 Name:           gstreamer1-plugins-good
-Version:        1.0.7
-Release:        5%{?dist}
+Version:        1.4.5
+Release:        2%{?dist}
 Summary:        GStreamer plugins with good code and licensing
 
 License:        LGPLv2+
 URL:            http://gstreamer.freedesktop.org/
 Source0:        http://gstreamer.freedesktop.org/src/gst-plugins-good/gst-plugins-good-%{version}.tar.xz
-Patch3:         0001-v4l2src-Check-for-obj-pool-NULL.patch
-Patch4:         0001-effectv-fix-doc-section-of-revtv-element.patch
+Patch1:         0001-jitterbuffer-Allow-rtp-caps-without-clock-rate.patch
+Patch2:         0001-tests-souphttpsrc-update-ssl-key-cert-pair.patch
 
 BuildRequires:  gstreamer1-devel >= %{version}
 BuildRequires:  gstreamer1-plugins-base-devel >= %{version}
@@ -86,9 +86,8 @@ to be installed.
 
 %prep
 %setup -q -n gst-plugins-good-%{version}
-%patch3 -p1
-%patch4 -p1
-
+%patch1 -p1
+%patch2 -p1
 
 %build
 %configure \
@@ -142,6 +141,7 @@ find $RPM_BUILD_ROOT -name '*.la' -exec rm -f {} ';'
 %{_libdir}/gstreamer-%{majorminor}/libgstcutter.so
 %{_libdir}/gstreamer-%{majorminor}/libgstdebug.so
 %{_libdir}/gstreamer-%{majorminor}/libgstdeinterlace.so
+%{_libdir}/gstreamer-%{majorminor}/libgstdtmf.so
 %{_libdir}/gstreamer-%{majorminor}/libgsteffectv.so
 %{_libdir}/gstreamer-%{majorminor}/libgstequalizer.so
 %{_libdir}/gstreamer-%{majorminor}/libgstflv.so
@@ -206,6 +206,14 @@ find $RPM_BUILD_ROOT -name '*.la' -exec rm -f {} ';'
 
 
 %changelog
+* Tue Jun 23 2015 Wim Taymans <wtaymans@redhat.com> - 1.4.5-2
+- update SSL certificates in unit test
+- Resolves: #1174398
+
+* Wed Jan 28 2015 Bastien Nocera <bnocera@redhat.com> - 1.4.5-1
+- Update to 1.4.5
+- Resolves: #1174398
+
 * Thu Feb  6 2014 Wim Taymans <wtaymans@redhat.com> - 1.0.7-5
 - Fix wrong reference in docs (#884492)
 - Disable the cairo plugin, we don't package it (#1048513)
