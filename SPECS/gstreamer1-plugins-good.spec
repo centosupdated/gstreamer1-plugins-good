@@ -17,7 +17,7 @@
 
 Name:           gstreamer1-plugins-good
 Version:        1.18.4
-Release:        5%{?gitcommit:.git%{shortcommit}}%{?dist}
+Release:        6%{?gitcommit:.git%{shortcommit}}%{?dist}
 Summary:        GStreamer plugins with good code and licensing
 
 License:        LGPLv2+
@@ -31,6 +31,11 @@ Source0:        gst-plugins-good-%{version}.tar.xz
 Source0:        http://gstreamer.freedesktop.org/src/gst-plugins-good/gst-plugins-good-%{version}.tar.xz
 %endif
 Patch0:         %{name}-gcc11.patch
+
+Patch1:		0001-avidemux-Fix-integer-overflow-resulting-in-heap-corr.patch
+Patch2:		0002-matroskademux-Fix-integer-overflows-in-zlib-bz2-etc-.patch
+Patch3:		0003-qtdemux-Fix-integer-overflows-in-zlib-decompression-.patch
+Patch4:		0004-matroskademux-Avoid-integer-overflow-resulting-in-he.patch
 
 # Register as an AppStream component to be visible in the software center
 # NOTE: It would be *awesome* if this file was maintained by the upstream
@@ -165,6 +170,10 @@ to be installed.
 %prep
 %setup -q -n gst-plugins-good-%{version}
 %patch0 -p2
+%patch1 -p1
+%patch2 -p1
+%patch3 -p1
+%patch4 -p1
 
 %build
 %meson \
@@ -300,6 +309,12 @@ find $RPM_BUILD_ROOT -name '*.la' -exec rm -fv {} ';'
 
 
 %changelog
+* Fri Nov 11 2022 Wim Taymans <wtaymans@redhat.com> - 1.18.4-6
+- Fixes for CVE-2022-1920, CVE-2022-1921, CVE-2022-1922, CVE-2022-1923,
+  CVE-2022-1924, CVE-2022-1925, CVE-2022-2122
+  Resolves: rhbz#2131034, rhbz#2131039, rhbz#2131045, rhbz#2131049,
+            rhbz#2131054, rhbz#2131060, rhbz#2131064
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1.18.4-5
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
